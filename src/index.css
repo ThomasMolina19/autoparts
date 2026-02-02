@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 10%;
+    --foreground: 40 10% 95%;
+
+    --card: 220 18% 13%;
+    --card-foreground: 40 10% 95%;
+
+    --popover: 220 18% 13%;
+    --popover-foreground: 40 10% 95%;
+
+    --primary: 32 95% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 40 10% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 32 95% 50%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 93% 47%;
+    --warning-foreground: 220 20% 10%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 18%;
+    --ring: 32 95% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gradient-card: linear-gradient(145deg, hsl(220 18% 15%), hsl(220 18% 11%));
+    --gradient-accent: linear-gradient(135deg, hsl(32 95% 55%), hsl(25 95% 45%));
+    --gradient-metal: linear-gradient(180deg, hsl(220 15% 25%), hsl(220 15% 18%));
+    --shadow-glow: 0 0 40px -10px hsl(32 95% 50% / 0.3);
+    --shadow-card: 0 4px 20px -5px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 220 18% 11%;
+    --sidebar-foreground: 40 10% 95%;
+    --sidebar-primary: 32 95% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 40 10% 90%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 32 95% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 40 10% 95%;
+    --card: 220 18% 13%;
+    --card-foreground: 40 10% 95%;
+    --popover: 220 18% 13%;
+    --popover-foreground: 40 10% 95%;
+    --primary: 32 95% 50%;
+    --primary-foreground: 220 20% 10%;
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 40 10% 90%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 32 95% 50%;
+    --accent-foreground: 220 20% 10%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 22%;
+    --input: 220 15% 18%;
+    --ring: 32 95% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .card-industrial {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .btn-primary-glow {
+    background: var(--gradient-accent);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .kpi-value {
+    @apply text-5xl font-black tracking-tight;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .input-industrial {
+    @apply bg-input border-border focus:ring-2 focus:ring-primary/50 transition-all duration-200;
+  }
+
+  .progress-bar-industrial {
+    background: var(--gradient-metal);
+  }
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px -5px hsl(32 95% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px -5px hsl(32 95% 50% / 0.5);
+    }
+  }
+}
